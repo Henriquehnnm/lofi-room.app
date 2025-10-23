@@ -1,0 +1,57 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+@font-face {
+  font-family: "Gentle";
+  src: url(../assets/fonts/made-gentle.otf);
+}
+
+* {
+  font-family: "Inter";
+}
+
+:root {
+  /* BACKGROUNDS */
+  --bg: #2d2a2e;
+  --bg-card: #221f22;
+  --darker: #19181a;
+
+  /* FOREGROUNDS */
+  --fg: #fcfcfa;
+  --fg-dim: #c1c0c0;
+  --fg-dimmer: #939293;
+
+  /* BORDAS */
+  --border: #727072;
+
+  /* ACCENTS / CORES PRINCIPAIS */
+  --red: #ff6188;
+  --orange: #fc9867;
+  --yellow: #ffd866;
+  --green: #a9dc76;
+  --blue: #78dce8;
+  --purple: #ab9df2;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  z-index: 1;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  inset: 0;
+  background-image: radial-gradient(circle,
+      rgba(252, 252, 250, 0.2) 1px,
+      transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.5;
+  z-index: -1;
+}

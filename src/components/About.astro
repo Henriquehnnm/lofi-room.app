@@ -1,0 +1,162 @@
+---
+import { Image } from "astro:assets";
+import tui from "../assets/images/TUI.png";
+---
+
+<section>
+  <div id="image-box">
+    <Image
+      id="image"
+      src={tui}
+      alt="Interface de usuário do Lofi Room"
+      width={800}
+    />
+    <Image
+      id="image-mobile"
+      src={tui}
+      alt="Interface de usuário do Lofi Room"
+      width={333}
+    />
+  </div>
+  <h3 id="about">Sobre o LoFi Room</h3>
+  <div class="flex">
+    <p>
+      <strong
+        >Cansou de apps pesados, anúncios irritantes e conexão instável?</strong
+      >
+      O LoFi Room é o player de lofi definitivo para quem vive no terminal. Com apenas
+      ~50MB de RAM (sim, você leu certo), ele roda suave até no notebook mais modesto,
+      deixando seus recursos livres pro que realmente importa: codar, estudar ou
+      relaxar.
+    </p>
+  </div>
+  <div class="flex">
+    <p>
+      <strong>Tudo que você precisa, nada que você não precisa.</strong> Baixe suas
+      faixas favoritas direto do YouTube com o <code>down.sh</code>, organize
+      metadados e capas com o <code>edit-mp3.sh</code>, e curta sua coleção
+      pessoal com uma UI terminal linda que exibe album art em ASCII. É
+      offline-first, roda em background como service, e você controla tudo sem
+      sair do terminal.
+    </p>
+  </div>
+  <div class="flex">
+    <p>
+      <strong>Terminal aesthetic de verdade.</strong> Esqueça janelas, popups e interfaces
+      pesadas. O LoFi Room renderiza capas de álbum direto no terminal usando Chafa,
+      usa a paleta icônica Monokai Pro, e ainda integra com MPRIS para controle via
+      teclas de mídia. É minimalismo funcional levado a sério.
+    </p>
+  </div>
+  <div class="flex">
+    <p>
+      <strong>Feito por devs, para devs.</strong> Funciona via SSH em servidores
+      remotos, não depende de GUI, e te dá controle total sobre seus arquivos. Sem
+      DRM, sem cloud, sem frescura. Sua música, suas regras, seu terminal. É código
+      aberto, leve, e construído com as ferramentas que você já conhece: mpv, ffmpeg,
+      e shell script puro.
+    </p>
+  </div>
+  <div class="flex">
+    <a href="">Baixe Agora!</a>
+  </div>
+</section>
+
+<style>
+  section {
+    margin: 5vw;
+    margin-bottom: 10vh;
+    margin-top: -3vh;
+    max-width: 1500px;
+  }
+
+  #image-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+
+  #image {
+    transition: 0.3s ease-in-out;
+    border: 1px solid var(--yellow);
+    border-radius: 14px;
+  }
+
+  #image-mobile {
+    display: none;
+    transition: 0.3s ease-in-out;
+    border: 1px solid var(--yellow);
+    border-radius: 14px;
+  }
+
+  #image:hover {
+    transform: translateY(-10px);
+  }
+
+  h3 {
+    font-size: 30px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .flex {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  p {
+    font-size: 22px;
+    margin: 10px;
+    line-height: 1.8;
+    text-align: center;
+    font-weight: 300;
+    max-width: 1100px;
+  }
+
+  strong {
+    font-weight: bold;
+  }
+
+  code {
+    background-color: var(--bg-card);
+    padding: 2px;
+    border-radius: 6px;
+  }
+
+  a {
+    display: inline-block;
+    padding: 14px 28px;
+    text-align: center;
+    margin-top: 74px;
+    margin-bottom: 74px;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: "Inter", sans-serif;
+    color: var(--darker);
+    background-color: var(--green);
+    border-radius: 12px;
+    text-decoration: none;
+
+    transition: 0.3s ease-in-out;
+    position: relative;
+    z-index: 1;
+  }
+
+  a:hover {
+    transform: translateY(-10px);
+  }
+
+  @media (max-width: 800px) {
+    #image-mobile {
+      display: block;
+    }
+    #image {
+      display: none;
+    }
+
+    p {
+      font-size: 21px;
+    }
+  }
+</style>

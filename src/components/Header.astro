@@ -1,0 +1,155 @@
+---
+
+---
+
+<header>
+  <nav>
+    <a href="/" class="home">LoFi Room</a>
+    <a href="#about" class="links">Sobre</a>
+    <a href="/downloads" class="links">Download</a>
+    <a href="https://github.com/Henriquehnnm/lofi-room.sh" class="links"
+      >Contribua</a
+    >
+
+    <svg
+      id="burger"
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="lucide lucide-text-align-justify-icon lucide-text-align-justify"
+      ><path d="M3 5h18"></path><path d="M3 12h18"></path><path d="M3 19h18"
+      ></path></svg
+    >
+  </nav>
+
+  <div id="menu">
+    <a href="#about">Sobre</a>
+    <a href="/downloads">Download</a>
+    <a href="https://github.com/Henriquehnnm/lofi-room.sh">Contribua</a>
+  </div>
+</header>
+
+<style>
+  header {
+    top: 0;
+    position: sticky;
+    z-index: 99;
+    background-color: transparent;
+    width: 100%;
+    transition: 0.3s ease-in-out;
+  }
+
+  nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .home {
+    margin-right: auto;
+    display: inline-block;
+  }
+
+  a,
+  svg {
+    color: var(--fg-dim);
+    font-weight: normal;
+    text-decoration: none;
+    background-color: var(--bg);
+    margin: 10px;
+    padding: 7px 14px;
+    font-family: Gentle;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: 0.3s ease-in-out;
+  }
+
+  a:hover,
+  svg:hover {
+    color: var(--green);
+    border: 1px solid var(--green);
+  }
+
+  #menu {
+    background-color: var(--bg);
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+    position: absolute;
+    right: 0;
+    display: none;
+  }
+
+  #menu > a {
+    font-size: 20px;
+    margin: 15px;
+    display: list-item;
+    list-style: none;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: none;
+  }
+
+  @media (min-width: 930px) {
+    #burger {
+      display: none;
+    }
+
+    nav > a {
+      display: inline-block;
+    }
+
+    nav > div {
+      display: inline-block;
+    }
+  }
+
+  @media (max-width: 930px) {
+    .links {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector("#burger");
+  const menuHover = document.querySelector("#menu");
+
+  burger.addEventListener("click", () => {
+    if (menuHover.style.display === "block") {
+      menuHover.style.display = "none";
+    } else {
+      menuHover.style.display = "block";
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!burger.contains(e.target) && !menuHover.contains(e.target)) {
+      menuHover.style.display = "none";
+    }
+  });
+
+  window.addEventListener("scroll", () => {
+    menuHover.style.display = "none";
+  });
+
+  const linksDoMenu = menuHover.querySelectorAll("a");
+  linksDoMenu.forEach((link) => {
+    link.addEventListener("click", () => {
+      menuHover.style.display = "none";
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    menuHover.style.display = "none";
+  });
+</script>
